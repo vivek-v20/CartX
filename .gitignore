@@ -1,0 +1,171 @@
+# ===========================================================================
+# Documentation Files (Local Only - Not pushed to GitHub)
+# ===========================================================================
+DOCKER_COMPLETE_GUIDE.md
+QUICK_START.md
+ANGULAR_SETUP_GUIDE.md
+EXPLANATIONS.md
+SEEDING_COMPARISON.md
+MIGRATION_BASED_SEEDING_EXAMPLE.md
+
+# ===========================================================================
+# .NET Core / Visual Studio
+# ===========================================================================
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# NuGet Packages
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# ===========================================================================
+# Angular / Node.js
+# ===========================================================================
+# Dependencies
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Build outputs
+**/dist/
+**/tmp/
+**/out-tsc/
+**/.angular/
+**/bazel-out/
+
+# Angular cache
+.angular/cache/
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# IDE - WebStorm
+.idea/
+*.swp
+*.swo
+*~
+
+# ===========================================================================
+# Database
+# ===========================================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ===========================================================================
+# Docker
+# ===========================================================================
+# Exclude Docker-related files we want to keep
+!Dockerfile
+!docker-compose*.yml
+!.dockerignore
+!nginx.conf
+
+# ===========================================================================
+# OS Files
+# ===========================================================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ===========================================================================
+# Environment & Secrets
+# ===========================================================================
+# Environment files (contains sensitive data)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# ===========================================================================
+# Misc
+# ===========================================================================
+*.log
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# ===========================================================================
+# Test Coverage
+# ===========================================================================
+coverage/
+*.cover
+.hypothesis/
+.pytest_cache/
+TestResults/
+
+# ===========================================================================
+# Migration Files (Optional - Uncomment if you don't want to track migrations)
+# ===========================================================================
+# **/Migrations/
+
+# ===========================================================================
+# Keep these files
+# ===========================================================================
+!README.md
+!.gitignore
+!.dockerignore

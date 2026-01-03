@@ -1,0 +1,115 @@
+# Docker Compose for E-Commerce Project
+# Version 3.8 supports all features we need
+version: '3.8'
+
+services:
+  # ===========================================================================
+  # SQL Server Database Container
+  # ===========================================================================
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ecommerce-database
+    
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "YourStrong@Passw0rd"
+      MSSQL_AGENT_ENABLED: "true"
+    
+    ports:
+      - "1433:1433"
+    
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'YourStrong@Passw0rd' -Q 'SELECT 1' || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    
+    restart: unless-stopped
+    
+    networks:
+      - ecommerce-network
+
+  # ===========================================================================
+  # .NET 8 Backend API Container
+  # ===========================================================================
+  backend:
+    build:
+      context: ./src/backend
+      dockerfile: Dockerfile
+    
+    container_name: ecommerce-backend
+    
+    environment:
+      # Database connection (using service name 'database')
+      ConnectionStrings__DefaultConnection: "Server=database,1433;Database=ECommerceDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;MultipleActiveResultSets=true"
+      
+      # JWT Configuration
+      JwtSettings__SecretKey: "YourSuperSecretKeyThatIsAtLeast32CharactersLong!"
+      JwtSettings__Issuer: "ECommerce.API"
+      JwtSettings__Audience: "ECommerce.Client"
+      JwtSettings__ExpirationMinutes: "60"
+      
+      # ASP.NET Core Configuration
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+    
+    ports:
+      - "7001:8080"
+    
+    depends_on:
+      database:
+        condition: service_healthy
+    
+    healthcheck:
+      test: curl --fail http://localhost:8080/api/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    
+    restart: unless-stopped
+    
+    networks:
+      - ecommerce-network
+
+  # ===========================================================================
+  # Angular 20 Frontend Container
+  # ===========================================================================
+  frontend:
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile
+    
+    container_name: ecommerce-frontend
+    
+    ports:
+      - "4200:80"
+    
+    depends_on:
+      backend:
+        condition: service_healthy
+    
+    restart: unless-stopped
+    
+    networks:
+      - ecommerce-network
+
+# ===========================================================================
+# Volumes - Persistent storage
+# ===========================================================================
+volumes:
+  sqlserver_data:
+    driver: local
+    name: ecommerce_sqlserver_data
+
+# ===========================================================================
+# Networks - Container communication
+# ===========================================================================
+networks:
+  ecommerce-network:
+    driver: bridge
+    name: ecommerce_network
