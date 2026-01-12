@@ -22,7 +22,7 @@ services:
       - sqlserver_data:/var/opt/mssql
     
     healthcheck:
-      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'YourStrong@Passw0rd' -Q 'SELECT 1' || exit 1
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'YourStrong@Passw0rd' -Q 'SELECT 1' -C || exit 1
       interval: 30s
       timeout: 10s
       retries: 5
@@ -77,7 +77,7 @@ services:
       - ecommerce-network
 
   # ===========================================================================
-  # Angular 20 Frontend Container
+  # Angular 21 Frontend Container (with Nginx)
   # ===========================================================================
   frontend:
     build:
@@ -86,12 +86,24 @@ services:
     
     container_name: ecommerce-frontend
     
+    environment:
+      # Nginx configuration
+      NGINX_HOST: localhost
+      NGINX_PORT: 80
+    
     ports:
       - "4200:80"
     
     depends_on:
       backend:
         condition: service_healthy
+    
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
     
     restart: unless-stopped
     
@@ -113,3 +125,6 @@ networks:
   ecommerce-network:
     driver: bridge
     name: ecommerce_network
+
+
+

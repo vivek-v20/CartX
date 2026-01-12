@@ -1,12 +1,11 @@
 # ===========================================================================
 # Documentation Files (Local Only - Not pushed to GitHub)
 # ===========================================================================
-DOCKER_COMPLETE_GUIDE.md
-QUICK_START.md
-ANGULAR_SETUP_GUIDE.md
-EXPLANATIONS.md
-SEEDING_COMPARISON.md
-MIGRATION_BASED_SEEDING_EXAMPLE.md
+# Ignore ALL .md files (documentation, guides, explanations)
+*.md
+
+# But keep README.md (needed for GitHub)
+!README.md
 
 # ===========================================================================
 # .NET Core / Visual Studio
@@ -169,3 +168,6 @@ TestResults/
 !README.md
 !.gitignore
 !.dockerignore
+
+
+

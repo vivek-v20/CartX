@@ -42,3 +42,6 @@ Write-Host "Next steps:" -ForegroundColor Cyan
 Write-Host "1. Run: docker-compose up --build" -ForegroundColor Yellow
 Write-Host "2. Wait for all containers to start" -ForegroundColor Yellow
 Write-Host "3. Access: http://localhost:4200" -ForegroundColor Yellow
+
+
+

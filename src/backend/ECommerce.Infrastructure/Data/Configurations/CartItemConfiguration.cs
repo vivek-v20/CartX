@@ -32,3 +32,6 @@ public class CartItemConfiguration : IEntityTypeConfiguration<CartItem>
 
 
 
+
+
+

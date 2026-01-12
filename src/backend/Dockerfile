@@ -54,3 +54,6 @@ ENV ASPNETCORE_ENVIRONMENT=Development
 
 # Run the application
 ENTRYPOINT ["dotnet", "ECommerce.API.dll"]
+
+
+
