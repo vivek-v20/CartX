@@ -1,19 +1,9 @@
 import { Component, signal, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 
-/**
- * Login Component
- * 
- * Demonstrates:
- * - Standalone component (no NgModule needed)
- * - Reactive forms with validation
- * - Angular Signals for UI state
- * - Dependency injection using inject()
- * - Error handling
- */
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -201,51 +191,36 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class LoginComponent {
   private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
-  
-  // Signals for reactive UI state
+
   protected readonly errorMessage = signal<string>('');
   protected readonly isLoading = this.authService.isLoading;
-  
-  // Reactive form with validation
+
   protected loginForm: FormGroup = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
-  
-  /**
-   * Check if a form field is invalid and touched
-   */
+
   protected isFieldInvalid(fieldName: string): boolean {
     const field = this.loginForm.get(fieldName);
     return !!(field?.invalid && field?.touched);
   }
-  
-  /**
-   * Handle form submission
-   */
+
   protected onSubmit(): void {
     if (this.loginForm.invalid) {
-      // Mark all fields as touched to show errors
       this.loginForm.markAllAsTouched();
       return;
     }
-    
+
     this.errorMessage.set('');
-    
     this.authService.login(this.loginForm.value).subscribe({
-      next: () => {
-        // Success - navigation handled by auth service
-        console.log('Login successful');
-      },
       error: (error) => {
-        // Display error message
         const message = error.error?.message || error.error || 'Login failed. Please try again.';
         this.errorMessage.set(message);
       }
     });
   }
 }
+
 
 

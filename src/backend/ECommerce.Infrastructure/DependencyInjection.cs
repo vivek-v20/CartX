@@ -46,10 +46,14 @@ public static class DependencyInjection
         // Register services
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<ICartService, CartService>();
+        services.AddScoped<IProfileService, ProfileService>();
 
         return services;
     }
 }
+
 
 
 

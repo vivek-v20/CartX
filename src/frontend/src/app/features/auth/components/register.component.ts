@@ -1,32 +1,18 @@
 import { Component, signal, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 
-/**
- * Custom validator to check if passwords match
- */
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password');
   const confirmPassword = control.get('confirmPassword');
-  
   if (!password || !confirmPassword) {
     return null;
   }
-  
   return password.value === confirmPassword.value ? null : { passwordMismatch: true };
 }
 
-/**
- * Register Component
- * 
- * Demonstrates:
- * - Custom form validators
- * - Password confirmation matching
- * - Complex form validation
- * - Error handling and display
- */
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -275,12 +261,11 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
-  
+
   protected readonly errorMessage = signal<string>('');
   protected readonly isLoading = this.authService.isLoading;
-  
+
   protected registerForm: FormGroup = this.fb.group({
     firstName: ['', [Validators.required]],
     lastName: ['', [Validators.required]],
@@ -289,24 +274,20 @@ export class RegisterComponent {
     password: ['', [Validators.required, Validators.minLength(6)]],
     confirmPassword: ['', [Validators.required]]
   }, { validators: passwordMatchValidator });
-  
+
   protected isFieldInvalid(fieldName: string): boolean {
     const field = this.registerForm.get(fieldName);
     return !!(field?.invalid && field?.touched);
   }
-  
+
   protected onSubmit(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
     }
-    
+
     this.errorMessage.set('');
-    
     this.authService.register(this.registerForm.value).subscribe({
-      next: () => {
-        console.log('Registration successful');
-      },
       error: (error) => {
         const message = error.error?.message || error.error || 'Registration failed. Please try again.';
         this.errorMessage.set(message);
@@ -314,5 +295,6 @@ export class RegisterComponent {
     });
   }
 }
+
 
 

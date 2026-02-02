@@ -1,20 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { ProductListComponent } from './product-list.component';
 
-/**
- * Home Component
- * 
- * Simple landing page demonstrating:
- * - Reading from Auth Signals
- * - Conditional rendering with @if
- * - User data display
- */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, ProductListComponent],
   template: `
     <div class="home-container">
       <nav class="navbar">
@@ -27,6 +20,7 @@ import { AuthService } from '../../../core/services/auth.service';
                 @if (authService.isAdmin()) {
                   <span class="badge">Admin</span>
                 }
+                <a routerLink="/dashboard" class="btn-secondary">Dashboard</a>
                 <button class="btn-secondary" (click)="logout()">Logout</button>
               </div>
             } @else {
@@ -35,14 +29,14 @@ import { AuthService } from '../../../core/services/auth.service';
           </div>
         </div>
       </nav>
-      
+
       <div class="hero">
         <div class="hero-content">
-          <h1>Welcome to E-Commerce Learning Project</h1>
+          <h1>Welcome to Our Store</h1>
           <p class="hero-subtitle">
-            A full-stack application built with Angular 21 & .NET 8
+            Discover amazing products at great prices
           </p>
-          
+
           @if (!authService.isAuthenticated()) {
             <div class="hero-actions">
               <button class="btn-large btn-primary" (click)="navigateToRegister()">
@@ -53,24 +47,27 @@ import { AuthService } from '../../../core/services/auth.service';
               </button>
             </div>
           } @else {
-            <div class="hero-info">
-              <h3>Project Features:</h3>
-              <ul>
-                <li>✅ JWT Authentication with Refresh Tokens</li>
-                <li>✅ Angular 21 Standalone Components</li>
-                <li>✅ Signals & Computed Signals</li>
-                <li>✅ Functional Guards & Interceptors</li>
-                <li>✅ .NET 8 Clean Architecture</li>
-                <li>✅ Entity Framework Core</li>
-                <li>✅ Docker & Docker Compose</li>
-                <li>⏳ Shopping Cart (Coming Soon)</li>
-                <li>⏳ Product Catalog (Coming Soon)</li>
-                <li>⏳ Stripe Integration (Coming Soon)</li>
-              </ul>
+            <div class="hero-actions">
+              <a routerLink="/products" class="btn-large btn-primary">Shop Now</a>
+              <a routerLink="/dashboard" class="btn-large btn-secondary">My Dashboard</a>
             </div>
           }
         </div>
       </div>
+
+      <section class="catalog-section">
+        <div class="catalog-header-bar">
+          <h2>Browse Products</h2>
+          <div class="catalog-links">
+            <a routerLink="/products">View All</a>
+            @if (authService.isAuthenticated()) {
+              <a routerLink="/cart">My Cart</a>
+              <a routerLink="/dashboard">Dashboard</a>
+            }
+          </div>
+        </div>
+        <app-product-list />
+      </section>
     </div>
   `,
   styles: [`
@@ -154,33 +151,9 @@ import { AuthService } from '../../../core/services/auth.service';
       gap: 16px;
       justify-content: center;
     }
-    
-    .hero-info {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 12px;
-      padding: 32px;
-      margin-top: 32px;
-      text-align: left;
-    }
-    
-    .hero-info h3 {
-      margin: 0 0 16px 0;
-      font-size: 24px;
-    }
-    
-    .hero-info ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    
-    .hero-info li {
-      padding: 8px 0;
-      font-size: 16px;
-    }
-    
+
     .btn-primary, .btn-secondary, .btn-large {
+      text-decoration: none;
       padding: 12px 24px;
       border: none;
       border-radius: 6px;
@@ -214,6 +187,35 @@ import { AuthService } from '../../../core/services/auth.service';
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.1);
     }
+
+    .catalog-section {
+      background: #f3f4f6;
+      padding: 24px 20px 40px;
+    }
+
+    .catalog-header-bar {
+      max-width: 1200px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #111827;
+    }
+
+    .catalog-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .catalog-links a {
+      font-size: 14px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .catalog-links a:hover {
+      text-decoration: underline;
+    }
   `]
 })
 export class HomeComponent {
@@ -232,5 +234,6 @@ export class HomeComponent {
     this.authService.logout();
   }
 }
+
 
 
